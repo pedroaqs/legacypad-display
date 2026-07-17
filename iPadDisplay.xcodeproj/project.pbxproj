@@ -1,0 +1,461 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A32A95219E4C3E094F452B0 /* ScreenStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5DEC4A43B847617FB644C0B /* ScreenStreamer.swift */; };
+		1A9FD29DC436C34DF760346A /* TCPServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDEFDC47D27EF8A8A9A8DC31 /* TCPServer.swift */; };
+		1B4299E1AF17B7AAC0B0E666 /* DisplayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 942B630DF41FC1A5DCEE4CCC /* DisplayViewController.swift */; };
+		2CFF95D56CE7A74A462BEF5E /* USBTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86373C39D25568E0F086AC7C /* USBTransport.swift */; };
+		343AB609231A8B67E2AC4F1E /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3451365E962B19411D9FB321 /* main.swift */; };
+		35C7386AA4021968B3AA7C70 /* FrameProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 976B8621E78BC2668FD0CA53 /* FrameProtocol.swift */; };
+		53A242ABCC6906E83F4140E9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8B895907AB351248A8FDE87 /* AppDelegate.swift */; };
+		BD86F7CE5F963C73F0C67C66 /* FrameProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 976B8621E78BC2668FD0CA53 /* FrameProtocol.swift */; };
+		CC150835C26C715327620F49 /* VirtualDisplayBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 148F2B9EB12C1F0C36146E5C /* VirtualDisplayBridge.m */; };
+		DCE7B64C7B7F5FFABEA2A896 /* H264Encoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2AE97293856F4FA8592655 /* H264Encoder.swift */; };
+		DD1F0CE1F0D3F90C510DC3A6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8E6C00F3C82331F471DDC5D7 /* Assets.xcassets */; };
+		E53AABB8E06DC420EB4AF422 /* H264DisplayDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 237D4A0EA04211E58C7CAAEA /* H264DisplayDecoder.swift */; };
+		F1CD6A6F7B0D15F1353C09D5 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C450BD70DC7ADAD745C4211 /* AppDelegate.swift */; };
+		FC8593467721F6F2DB49B6CB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 16A043E0427ACD3864687557 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		148F2B9EB12C1F0C36146E5C /* VirtualDisplayBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VirtualDisplayBridge.m; sourceTree = "<group>"; };
+		16A043E0427ACD3864687557 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		237D4A0EA04211E58C7CAAEA /* H264DisplayDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = H264DisplayDecoder.swift; sourceTree = "<group>"; };
+		2500201F0E0B6302726C324A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3451365E962B19411D9FB321 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		3C450BD70DC7ADAD745C4211 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		6879D396164F680CA771B72D /* iPadDisplayClient.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = iPadDisplayClient.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7608479CAF85FFA511C50ADD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		86373C39D25568E0F086AC7C /* USBTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBTransport.swift; sourceTree = "<group>"; };
+		8E6C00F3C82331F471DDC5D7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		942B630DF41FC1A5DCEE4CCC /* DisplayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayViewController.swift; sourceTree = "<group>"; };
+		976B8621E78BC2668FD0CA53 /* FrameProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameProtocol.swift; sourceTree = "<group>"; };
+		AF56925A9293E6A7B395E8D3 /* VirtualDisplayBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VirtualDisplayBridge.h; sourceTree = "<group>"; };
+		C5DEC4A43B847617FB644C0B /* ScreenStreamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenStreamer.swift; sourceTree = "<group>"; };
+		CDEFDC47D27EF8A8A9A8DC31 /* TCPServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCPServer.swift; sourceTree = "<group>"; };
+		E8B895907AB351248A8FDE87 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		EE98FBC4D0A1F5A6EA14A8B9 /* iPadDisplayHost-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "iPadDisplayHost-Bridging-Header.h"; sourceTree = "<group>"; };
+		EEAA85FEF7C2428272185793 /* iPadDisplayHost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iPadDisplayHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB2AE97293856F4FA8592655 /* H264Encoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = H264Encoder.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		4EBD9F6F3A97ACBFD1F4A3A0 = {
+			isa = PBXGroup;
+			children = (
+				DE4C8375F2A5863A34869237 /* iPadClient */,
+				875416A1455781C0970248F7 /* MacHost */,
+				A729E4BA9C398268328F16D4 /* Shared */,
+				D006F3DB42322068E79DCE23 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		875416A1455781C0970248F7 /* MacHost */ = {
+			isa = PBXGroup;
+			children = (
+				3C450BD70DC7ADAD745C4211 /* AppDelegate.swift */,
+				16A043E0427ACD3864687557 /* Assets.xcassets */,
+				FB2AE97293856F4FA8592655 /* H264Encoder.swift */,
+				2500201F0E0B6302726C324A /* Info.plist */,
+				EE98FBC4D0A1F5A6EA14A8B9 /* iPadDisplayHost-Bridging-Header.h */,
+				3451365E962B19411D9FB321 /* main.swift */,
+				C5DEC4A43B847617FB644C0B /* ScreenStreamer.swift */,
+				86373C39D25568E0F086AC7C /* USBTransport.swift */,
+				AF56925A9293E6A7B395E8D3 /* VirtualDisplayBridge.h */,
+				148F2B9EB12C1F0C36146E5C /* VirtualDisplayBridge.m */,
+			);
+			path = MacHost;
+			sourceTree = "<group>";
+		};
+		A729E4BA9C398268328F16D4 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				976B8621E78BC2668FD0CA53 /* FrameProtocol.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		D006F3DB42322068E79DCE23 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6879D396164F680CA771B72D /* iPadDisplayClient.app */,
+				EEAA85FEF7C2428272185793 /* iPadDisplayHost.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DE4C8375F2A5863A34869237 /* iPadClient */ = {
+			isa = PBXGroup;
+			children = (
+				E8B895907AB351248A8FDE87 /* AppDelegate.swift */,
+				8E6C00F3C82331F471DDC5D7 /* Assets.xcassets */,
+				942B630DF41FC1A5DCEE4CCC /* DisplayViewController.swift */,
+				237D4A0EA04211E58C7CAAEA /* H264DisplayDecoder.swift */,
+				7608479CAF85FFA511C50ADD /* Info.plist */,
+				CDEFDC47D27EF8A8A9A8DC31 /* TCPServer.swift */,
+			);
+			path = iPadClient;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		143DC2A0E1340D0CFE174538 /* iPadDisplayClient */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 71F716E74153D09DF7BD5E0F /* Build configuration list for PBXNativeTarget "iPadDisplayClient" */;
+			buildPhases = (
+				9D7EA0A68D0EB7C4141E89B7 /* Sources */,
+				4C1B7AC741197C5760E07499 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = iPadDisplayClient;
+			packageProductDependencies = (
+			);
+			productName = iPadDisplayClient;
+			productReference = 6879D396164F680CA771B72D /* iPadDisplayClient.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DFA778B71FA59D1C65F2043A /* iPadDisplayHost */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BD0A1E3B9A856C17822868D5 /* Build configuration list for PBXNativeTarget "iPadDisplayHost" */;
+			buildPhases = (
+				48142D28FAF19BC5B2CDCFCC /* Sources */,
+				B6302693B69F67C928444297 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = iPadDisplayHost;
+			packageProductDependencies = (
+			);
+			productName = iPadDisplayHost;
+			productReference = EEAA85FEF7C2428272185793 /* iPadDisplayHost.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E66C8E554E7ACF7AAB0F6528 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					143DC2A0E1340D0CFE174538 = {
+						ProvisioningStyle = Automatic;
+					};
+					DFA778B71FA59D1C65F2043A = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 785E2687ADAA0521250212A6 /* Build configuration list for PBXProject "iPadDisplay" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 4EBD9F6F3A97ACBFD1F4A3A0;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D006F3DB42322068E79DCE23 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				143DC2A0E1340D0CFE174538 /* iPadDisplayClient */,
+				DFA778B71FA59D1C65F2043A /* iPadDisplayHost */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4C1B7AC741197C5760E07499 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD1F0CE1F0D3F90C510DC3A6 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6302693B69F67C928444297 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FC8593467721F6F2DB49B6CB /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		48142D28FAF19BC5B2CDCFCC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1CD6A6F7B0D15F1353C09D5 /* AppDelegate.swift in Sources */,
+				BD86F7CE5F963C73F0C67C66 /* FrameProtocol.swift in Sources */,
+				DCE7B64C7B7F5FFABEA2A896 /* H264Encoder.swift in Sources */,
+				0A32A95219E4C3E094F452B0 /* ScreenStreamer.swift in Sources */,
+				2CFF95D56CE7A74A462BEF5E /* USBTransport.swift in Sources */,
+				CC150835C26C715327620F49 /* VirtualDisplayBridge.m in Sources */,
+				343AB609231A8B67E2AC4F1E /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9D7EA0A68D0EB7C4141E89B7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				53A242ABCC6906E83F4140E9 /* AppDelegate.swift in Sources */,
+				1B4299E1AF17B7AAC0B0E666 /* DisplayViewController.swift in Sources */,
+				35C7386AA4021968B3AA7C70 /* FrameProtocol.swift in Sources */,
+				E53AABB8E06DC420EB4AF422 /* H264DisplayDecoder.swift in Sources */,
+				1A9FD29DC436C34DF760346A /* TCPServer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0A9C7356B7FA402EA701CA15 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_DEBUG_DYLIB = NO;
+				INFOPLIST_FILE = iPadClient/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pedroaqs.ipaddisplay.client;
+				PRODUCT_NAME = "iPad Display";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+		148FA92C27C4376F8BF75306 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = MacHost/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pedroaqs.ipaddisplay.host;
+				PRODUCT_NAME = "iPad Display Host";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "MacHost/iPadDisplayHost-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+		ADEC5AAB96D5BBDC24A005A5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_DEBUG_DYLIB = NO;
+				INFOPLIST_FILE = iPadClient/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pedroaqs.ipaddisplay.client;
+				PRODUCT_NAME = "iPad Display";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		C724202D1D2B18B14E8B66B5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D25E460E37AED9E2B3BFA8E8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = MacHost/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pedroaqs.ipaddisplay.host;
+				PRODUCT_NAME = "iPad Display Host";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "MacHost/iPadDisplayHost-Bridging-Header.h";
+			};
+			name = Release;
+		};
+		DE7EF4DD49FB36918F72F83B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		71F716E74153D09DF7BD5E0F /* Build configuration list for PBXNativeTarget "iPadDisplayClient" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ADEC5AAB96D5BBDC24A005A5 /* Debug */,
+				0A9C7356B7FA402EA701CA15 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		785E2687ADAA0521250212A6 /* Build configuration list for PBXProject "iPadDisplay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE7EF4DD49FB36918F72F83B /* Debug */,
+				C724202D1D2B18B14E8B66B5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BD0A1E3B9A856C17822868D5 /* Build configuration list for PBXNativeTarget "iPadDisplayHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				148FA92C27C4376F8BF75306 /* Debug */,
+				D25E460E37AED9E2B3BFA8E8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E66C8E554E7ACF7AAB0F6528 /* Project object */;
+}

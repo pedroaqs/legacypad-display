@@ -1,0 +1,43 @@
+name: iPadDisplay
+options:
+  bundleIdPrefix: com.pedroaqs
+  deploymentTarget:
+    macOS: "13.0"
+    iOS: "12.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CLANG_ENABLE_MODULES: YES
+targets:
+  iPadDisplayHost:
+    type: application
+    platform: macOS
+    sources:
+      - path: MacHost
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pedroaqs.ipaddisplay.host
+        INFOPLIST_FILE: MacHost/Info.plist
+        SWIFT_OBJC_BRIDGING_HEADER: MacHost/iPadDisplayHost-Bridging-Header.h
+        PRODUCT_NAME: iPad Display Host
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    postCompileScripts: []
+  iPadDisplayClient:
+    type: application
+    platform: iOS
+    sources:
+      - path: iPadClient
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pedroaqs.ipaddisplay.client
+        INFOPLIST_FILE: iPadClient/Info.plist
+        PRODUCT_NAME: iPad Display
+        TARGETED_DEVICE_FAMILY: "2"
+        SUPPORTS_MACCATALYST: NO
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_DEBUG_DYLIB: NO
