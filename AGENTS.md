@@ -18,7 +18,8 @@ Apple part number MD785LL/B, running iOS 12.5.8.
 - The Mac host is a menu-bar-only `LSUIElement` app and must not create windows.
 - Touch and audio forwarding are outside the current scope.
 - Preserve the current working profile unless intentionally changing it:
-  1440×1080 logical HiDPI, 30 FPS, H.264, and visible cursor.
+  selectable 1024×768 native Retina and 1366×1024 More Space modes,
+  2048×1536 video, 30 FPS, H.264 at 18 Mbps, and visible cursor.
 - The iPad must remain on stock iOS. Never require a jailbreak, firmware
   replacement, SIP disabling, or persistent system modification.
 
@@ -60,7 +61,8 @@ when graph results are insufficient.
 - Keep the iPad UI in UIKit; SwiftUI does not support the deployment target.
 - Prefer Darwin sockets and frameworks already shipped by iOS 12.
 - H.264 changes must remain decodable by the Apple A7 hardware decoder. The
-  tested profile is Constrained High, 1440×1080 at 30 FPS.
+  tested profile is Constrained High, 2048×1536 at 30 FPS and 18 Mbps on the
+  exact A1474/iOS 12.5.8 device, despite Apple's documented 1080p limit.
 - ScreenCaptureKit output is YUV 4:2:0 to avoid unnecessary BGRA conversion.
 - Prevent unbounded frame queues. Any frame-dropping strategy must account for
   H.264 prediction dependencies and keyframe recovery.
@@ -123,11 +125,13 @@ xcodebuild -project iPadDisplay.xcodeproj \
 For runtime validation, use a locally signed host and client. Confirm:
 
 1. The host has zero windows and one menu-bar item.
-2. macOS reports a separate 1440×1080 HiDPI display.
-3. The display is extended, not mirrored.
-4. The iPad receives live video and the cursor over USB.
-5. Unplugging and reconnecting does not crash either app.
-6. No new screen-recording permission loop was introduced.
+2. Maximum Sharpness reports 2048×1536 with a 1024×768 HiDPI UI.
+3. More Space reports 2732×2048 with a 1366×1024 HiDPI UI while the transmitted
+   video remains 2048×1536.
+4. The display is extended, not mirrored.
+5. The iPad receives live video and the cursor over USB.
+6. Unplugging and reconnecting does not crash either app.
+7. No new screen-recording permission loop was introduced.
 
 ## Change discipline
 

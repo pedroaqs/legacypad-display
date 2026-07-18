@@ -41,12 +41,19 @@ changes to the iPad firmware are required.
 Other 64-bit iPads capable of running the client may work, but they have not
 yet been validated. Intel Macs are also untested.
 
+The native 2048×1536 stream has been validated on the exact A1474/iOS 12.5.8
+device above. Apple's published playback specification lists H.264 up to
+1080p, so compatibility with other old iPad models must be tested separately.
+
 ## What works
 
 - A genuine extended desktop recognized by macOS as a separate monitor.
-- 1440×1080 logical resolution in the iPad's native 4:3 aspect ratio.
-- HiDPI/Retina 2× rendering with a 2880×2160 backing surface.
-- 30 FPS H.264 Constrained High Profile at approximately 7 Mbps.
+- Selectable **Maximum Sharpness** mode: 1024×768 logical, Retina 2× and
+  pixel-for-pixel 2048×1536 capture.
+- Selectable **More Space** mode: 1366×1024 logical, rendered by macOS at
+  2732×2048 and downsampled once to the panel's native 2048×1536.
+- Native 2048×1536 video output in both modes, with no enlargement on the iPad.
+- 30 FPS H.264 Constrained High Profile at approximately 18 Mbps.
 - Hardware-accelerated VideoToolbox encoding and iOS decoding.
 - Direct USB transport through Apple's local `usbmuxd` service.
 - Visible macOS cursor.
@@ -146,7 +153,8 @@ are not included in this repository.
 4. Open **iPad Display** on the iPad and keep the cable connected.
 
 The host appears as a display icon in the macOS menu bar. Use that menu to
-start or stop the virtual display and to quit the host.
+switch between **Maximum Sharpness** and **More Space**, start or stop the
+virtual display, and quit the host. The selected mode is remembered.
 
 ## Free provisioning
 

@@ -8,7 +8,7 @@ final class DisplayViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .black
-        decoder.displayLayer.frame = view.bounds
+        layoutDisplayLayer()
         view.layer.addSublayer(decoder.displayLayer)
 
         statusLabel.textColor = .white
@@ -41,7 +41,15 @@ final class DisplayViewController: UIViewController {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        layoutDisplayLayer()
+    }
+
+    private func layoutDisplayLayer() {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        decoder.displayLayer.contentsScale = UIScreen.main.scale
         decoder.displayLayer.frame = view.bounds
+        CATransaction.commit()
     }
 
     override var prefersStatusBarHidden: Bool { true }

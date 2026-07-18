@@ -3,18 +3,37 @@ import CoreGraphics
 import CoreMedia
 import ScreenCaptureKit
 
+enum DisplayMode: Int {
+    case nativeRetina
+    case moreSpace
+
+    var logicalWidth: Int { self == .nativeRetina ? 1024 : 1366 }
+    var logicalHeight: Int { self == .nativeRetina ? 768 : 1024 }
+    var scalesToNativePanel: Bool { self == .moreSpace }
+
+    var menuTitle: String {
+        switch self {
+        case .nativeRetina: return "Máxima nitidez — 1024 × 768 Retina"
+        case .moreSpace: return "Más espacio — 1366 × 1024"
+        }
+    }
+}
+
 enum DisplayProfile {
-    static let width = 1440
-    static let height = 1080
+    // Every mode is transmitted at the iPad Air 1 panel's native resolution.
+    // Native Retina is pixel-for-pixel; More Space uses macOS downsampling.
+    static let streamWidth = 2048
+    static let streamHeight = 1536
     static let frameRate: Int32 = 30
-    static let averageBitRate = 7_000_000
+    static let averageBitRate = 18_000_000
 }
 
 final class ScreenStreamer: NSObject, SCStreamOutput {
     private let displayID: CGDirectDisplayID
+    private let displayMode: DisplayMode
     private let encoder = H264Encoder(
-        width: Int32(DisplayProfile.width),
-        height: Int32(DisplayProfile.height),
+        width: Int32(DisplayProfile.streamWidth),
+        height: Int32(DisplayProfile.streamHeight),
         frameRate: DisplayProfile.frameRate,
         averageBitRate: DisplayProfile.averageBitRate
     )
@@ -22,8 +41,9 @@ final class ScreenStreamer: NSObject, SCStreamOutput {
     private let captureQueue = DispatchQueue(label: "iPadDisplay.capture", qos: .userInteractive)
     private var stream: SCStream?
 
-    init(displayID: CGDirectDisplayID, transport: USBTransport) {
+    init(displayID: CGDirectDisplayID, displayMode: DisplayMode, transport: USBTransport) {
         self.displayID = displayID
+        self.displayMode = displayMode
         self.transport = transport
         super.init()
         encoder.onConfiguration = { [weak transport] data in
@@ -45,12 +65,12 @@ final class ScreenStreamer: NSObject, SCStreamOutput {
                 }
                 let filter = SCContentFilter(display: display, excludingApplications: [], exceptingWindows: [])
                 let configuration = SCStreamConfiguration()
-                configuration.width = DisplayProfile.width
-                configuration.height = DisplayProfile.height
-                configuration.pixelFormat = kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
+                configuration.width = DisplayProfile.streamWidth
+                configuration.height = DisplayProfile.streamHeight
+                configuration.pixelFormat = kCVPixelFormatType_420YpCbCr8BiPlanarFullRange
                 configuration.minimumFrameInterval = CMTime(value: 1, timescale: DisplayProfile.frameRate)
                 configuration.queueDepth = 2
-                configuration.scalesToFit = true
+                configuration.scalesToFit = displayMode.scalesToNativePanel
                 configuration.showsCursor = true
                 configuration.capturesAudio = false
                 let stream = SCStream(filter: filter, configuration: configuration, delegate: nil)

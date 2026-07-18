@@ -7,7 +7,10 @@ final class H264DisplayDecoder {
     private var formatDescription: CMVideoFormatDescription?
 
     init() {
-        displayLayer.videoGravity = .resizeAspect
+        displayLayer.videoGravity = .resize
+        displayLayer.contentsScale = UIScreen.main.scale
+        displayLayer.isOpaque = true
+        displayLayer.drawsAsynchronously = true
         displayLayer.backgroundColor = UIColor.black.cgColor
     }
 
@@ -31,7 +34,12 @@ final class H264DisplayDecoder {
                     allocator: kCFAllocatorDefault, parameterSetCount: 2,
                     parameterSetPointers: &pointers, parameterSetSizes: &sizes,
                     nalUnitHeaderLength: 4, formatDescriptionOut: &description)
-                if status == noErr { self.formatDescription = description }
+                if status == noErr {
+                    self.formatDescription = description
+                    DispatchQueue.main.async { [weak self] in
+                        self?.displayLayer.flushAndRemoveImage()
+                    }
+                }
             }
         }
     }

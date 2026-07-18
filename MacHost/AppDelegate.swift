@@ -7,6 +7,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var toggleMenuItem: NSMenuItem!
     private var virtualDisplay: IPDVirtualDisplay?
     private var streamer: ScreenStreamer?
+    private var modeMenuItems: [NSMenuItem] = []
+    private var displayMode = DisplayMode(
+        rawValue: UserDefaults.standard.integer(forKey: "displayMode")
+    ) ?? .nativeRetina
     private let transport = USBTransport()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -34,6 +38,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusMenuItem.isEnabled = false
         menu.addItem(statusMenuItem)
         menu.addItem(.separator())
+
+        for mode in [DisplayMode.nativeRetina, .moreSpace] {
+            let item = NSMenuItem(
+                title: mode.menuTitle,
+                action: #selector(selectDisplayMode(_:)),
+                keyEquivalent: ""
+            )
+            item.target = self
+            item.tag = mode.rawValue
+            modeMenuItems.append(item)
+            menu.addItem(item)
+        }
+        updateModeMenuItems()
+        menu.addItem(.separator())
+
         toggleMenuItem = NSMenuItem(title: "Detener pantalla", action: #selector(toggle), keyEquivalent: "")
         toggleMenuItem.target = self
         menu.addItem(toggleMenuItem)
@@ -50,11 +69,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if virtualDisplay == nil { start() } else { stop() }
     }
 
+    @objc private func selectDisplayMode(_ sender: NSMenuItem) {
+        guard let mode = DisplayMode(rawValue: sender.tag), mode != displayMode else { return }
+        let wasRunning = virtualDisplay != nil
+        if wasRunning { stop() }
+        displayMode = mode
+        UserDefaults.standard.set(mode.rawValue, forKey: "displayMode")
+        updateModeMenuItems()
+        if wasRunning { start() }
+    }
+
+    private func updateModeMenuItems() {
+        for item in modeMenuItems {
+            item.state = item.tag == displayMode.rawValue ? .on : .off
+        }
+    }
+
     private func start() {
         guard virtualDisplay == nil else { return }
-        statusMenuItem.title = "Creando pantalla Retina 1440 × 1080…"
+        statusMenuItem.title = "Creando \(displayMode.menuTitle)…"
         guard let display = IPDVirtualDisplay.createWidth(
-            UInt(DisplayProfile.width), height: UInt(DisplayProfile.height)
+            UInt(displayMode.logicalWidth), height: UInt(displayMode.logicalHeight)
         ) else {
             statusMenuItem.title = "No se pudo crear la pantalla virtual"
             toggleMenuItem.title = "Reintentar"
@@ -63,7 +98,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         virtualDisplay = display
         scheduleRightSidePlacement(for: display.displayID)
         transport.start()
-        let streamer = ScreenStreamer(displayID: display.displayID, transport: transport)
+        let streamer = ScreenStreamer(
+            displayID: display.displayID,
+            displayMode: displayMode,
+            transport: transport
+        )
         self.streamer = streamer
         streamer.start { [weak self] error in
             guard let self = self else { return }
